@@ -8,6 +8,11 @@
     <string name="email_hint">Email address</string>
     <string name="password_hint">Password</string>
     <string name="login_button">Login</string>
+    <string name="login_tab">Login</string>
+    <string name="register_tab">Register</string>
+    <string name="forgot_password">Forgot your password?</string>
+    <string name="or_login_with">or login with</string>
+    <string name="google_login">Google</string>
     <string name="register_title">Create your account</string>
     <string name="register_button">Continue to Login</string>
 </resources>

@@ -13,4 +13,14 @@
         <item name="android:statusBarColor">?attr/colorPrimaryVariant</item>
         <!-- Customize your theme here. -->
     </style>
+    <style name="ScheduleOptionButton" parent="Widget.MaterialComponents.Button.OutlinedButton">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">48dp</item>
+        <item name="android:layout_columnWeight">1</item>
+        <item name="android:layout_margin">4dp</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textColor">@color/progr3ss_light_green</item>
+        <item name="strokeColor">@color/progr3ss_green</item>
+        <item name="cornerRadius">14dp</item>
+    </style>
 </resources>

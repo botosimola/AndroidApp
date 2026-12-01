@@ -45,10 +45,13 @@ data class ScheduleResponse(
 )
 @Serializable
 data class ProgressResponseDto(
-    val id: Long,
-    val userId: Long,
-    val progressValue: Double,
-    val updatedAt: LocalDateTime
+    val id: Long? = null,
+    val date: String? = null,
+    @SerializedName("logged_time")
+    val loggedTime: Double? = null,
+    val notes: String? = null,
+    @SerializedName("is_completed")
+    val isCompleted: Boolean? = null
 )
 @Serializable
 data class ParticipantDto(
@@ -56,5 +59,54 @@ data class ParticipantDto(
     val name: String,
     val email: String,
     val profileImage: String? = null
+)
+
+data class CreateHabitRequest(
+    val name: String,
+    val description: String? = null,
+    val categoryId: Long,
+    val goal: String
+)
+
+data class CreateProgressRequest(
+    val scheduleId: Long,
+    val date: String,
+    @SerializedName("logged_time") val loggedTime: Double? = null,
+    val notes: String? = null,
+    @SerializedName("is_completed") val isCompleted: Boolean? = null
+)
+
+data class CreateCustomScheduleRequest(
+    val habitId: Long,
+    val date: String,
+    @SerializedName("start_time") val startTime: String,
+    @SerializedName("is_custom") val isCustom: Boolean = true,
+    @SerializedName("end_time") val endTime: String? = null,
+    @SerializedName("duration_minutes") val durationMinutes: Int? = null,
+    val participantIds: List<Long> = emptyList(),
+    val notes: String? = null
+)
+
+data class CreateRecurringScheduleRequest(
+    val habitId: Long,
+    @SerializedName("start_time") val startTime: String,
+    val repeatPattern: String,
+    @SerializedName("is_custom") val isCustom: Boolean = true,
+    @SerializedName("end_time") val endTime: String? = null,
+    @SerializedName("duration_minutes") val durationMinutes: Int? = null,
+    val repeatDays: Int = 30,
+    val participantIds: List<Long> = emptyList(),
+    val notes: String? = null
+)
+
+data class CreateWeekdayScheduleRequest(
+    val habitId: Long,
+    @SerializedName("start_time") val startTime: String,
+    val daysOfWeek: List<Int>,
+    val numberOfWeeks: Int = 4,
+    @SerializedName("duration_minutes") val durationMinutes: Int? = null,
+    @SerializedName("end_time") val endTime: String? = null,
+    val participantIds: List<Long> = emptyList(),
+    val notes: String? = null
 )
 

@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/splash_background"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Add progress"
+            android:textColor="@color/progr3ss_light_green"
+            android:textSize="28sp"
+            android:textStyle="bold" />
+
+        <EditText
+            android:id="@+id/etLoggedTime"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="28dp"
+            android:background="@drawable/login_input_background"
+            android:hint="Time spent (minutes)"
+            android:inputType="numberDecimal"
+            android:padding="16dp"
+            android:textColor="@color/progr3ss_light_green"
+            android:textColorHint="@color/progr3ss_green" />
+
+        <EditText
+            android:id="@+id/etProgressNotes"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:background="@drawable/login_input_background"
+            android:gravity="top|start"
+            android:hint="Notes"
+            android:inputType="textCapSentences|textMultiLine"
+            android:minLines="3"
+            android:padding="16dp"
+            android:textColor="@color/progr3ss_light_green"
+            android:textColorHint="@color/progr3ss_green" />
+
+        <CheckBox
+            android:id="@+id/checkCompleted"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:buttonTint="@color/progr3ss_green"
+            android:text="Mark as completed"
+            android:textColor="@color/progr3ss_green" />
+
+        <Button
+            android:id="@+id/btnSaveProgress"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="28dp"
+            android:background="@drawable/login_button_background"
+            android:backgroundTint="@null"
+            android:text="Save progress"
+            android:textColor="@color/progr3ss_black"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/btnCancelProgress"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/secondary_button_background"
+            android:backgroundTint="@null"
+            android:text="Cancel"
+            android:textColor="@color/progr3ss_light_green"
+            android:textStyle="bold" />
+    </LinearLayout>
+</ScrollView>

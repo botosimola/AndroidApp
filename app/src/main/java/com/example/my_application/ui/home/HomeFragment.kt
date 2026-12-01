@@ -6,11 +6,14 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
+import java.time.format.DateTimeFormatter
+import java.util.Locale
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
-import androidx.recyclerview.widget.DividerItemDecoration
 import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.navigation.fragment.findNavController
+import com.example.my_application.R
 import com.example.my_application.databinding.FragmentHomeBinding
 import com.example.my_application.repository.ScheduleRepository
 import java.time.LocalDate
@@ -57,14 +60,36 @@ class HomeFragment : Fragment() {
     }
 
     private fun setupUi() {
-        adapter = HomeScheduleAdapter()
+        adapter = HomeScheduleAdapter(
+            onScheduleClick = { schedule ->
+                val args = Bundle().apply {
+                    putLong("scheduleId", schedule.id)
+                    putString("habitName", schedule.habit?.name ?: "Unknown Habit")
+                    putString("startTime", schedule.startTime?.format(DateTimeFormatter.ofPattern("HH:mm")) ?: "--:--")
+                }
+                findNavController().navigate(
+                    R.id.action_homeFragment_to_scheduleDetailsFragment,
+                    args
+                )
+            },
+            onStatusChanged = { _, isChecked ->
+                Toast.makeText(
+                    requireContext(),
+                    if (isChecked) "Marked as completed" else "Marked as not completed",
+                    Toast.LENGTH_SHORT
+                ).show()
+            }
+        )
         binding.rvSchedules.layoutManager = LinearLayoutManager(requireContext())
         binding.rvSchedules.adapter = adapter
-        binding.rvSchedules.addItemDecoration(
-            DividerItemDecoration(requireContext(), LinearLayoutManager.VERTICAL)
+        binding.tvDate.text = LocalDate.now().format(
+            DateTimeFormatter.ofPattern("EEEE, MMM d", Locale.ENGLISH)
         )
 
-        // Mai ütemezések lekérése (YYYY-MM-DD)
+        binding.fabAddSchedule.setOnClickListener {
+            findNavController().navigate(R.id.action_homeFragment_to_createScheduleFragment)
+        }
+
         val today = LocalDate.now().toString()
         viewModel.getScheduleByDay(today)
     }
@@ -72,10 +97,10 @@ class HomeFragment : Fragment() {
     private fun setupObservers() {
         viewModel.schedules.observe(viewLifecycleOwner) { schedules ->
             if (!schedules.isNullOrEmpty()) {
-                adapter.submitList(schedules)
+                adapter.submitSchedules(schedules)
                 binding.tvEmpty.visibility = View.GONE
             } else {
-                adapter.submitList(emptyList())
+                adapter.submitSchedules(emptyList())
                 binding.tvEmpty.visibility = View.VISIBLE
             }
         }

@@ -18,6 +18,7 @@ class HomeViewModel(private val repository: ScheduleRepository) :
             _isLoading.value = true
             try {
                 val response = repository.getScheduleByDay(day)
+                    .sortedBy { it.startTime }
                 _schedules.value = response
                 _errorMessage.value = null
             } catch (e: Exception) {

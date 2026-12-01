@@ -1,0 +1,32 @@
+package com.example.my_application.ui.home
+
+import android.app.Application
+import androidx.lifecycle.AndroidViewModel
+import androidx.lifecycle.LiveData
+import androidx.lifecycle.MutableLiveData
+import androidx.lifecycle.viewModelScope
+import com.example.my_application.model.ScheduleResponse
+import com.example.my_application.repository.ScheduleRepository
+import kotlinx.coroutines.launch
+
+class ScheduleDetailsViewModel(application: Application) :
+    AndroidViewModel(application) {
+
+    private val repository = ScheduleRepository(application)
+
+    private val _schedule = MutableLiveData<Result<ScheduleResponse>>()
+    val schedule: LiveData<Result<ScheduleResponse>> = _schedule
+
+    private val _deleteResult = MutableLiveData<Result<Unit>>()
+    val deleteResult: LiveData<Result<Unit>> = _deleteResult
+    fun loadSchedule(id: Long) {
+        viewModelScope.launch {
+            _schedule.value = runCatching { repository.getScheduleById(id) }
+        }
+    }
+    fun deleteSchedule(id: Long) {
+        viewModelScope.launch {
+            _deleteResult.value = runCatching { repository.deleteSchedule(id) }
+        }
+    }
+}

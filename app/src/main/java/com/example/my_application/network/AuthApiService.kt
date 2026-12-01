@@ -2,17 +2,54 @@ package com.example.my_application.network
 
 import com.example.my_application.model.AuthRequest
 import com.example.my_application.model.AuthResponse
+import com.example.my_application.model.RegisterRequest
 import com.example.my_application.model.ScheduleResponse
+import com.example.my_application.model.HabitResponse
+import com.example.my_application.model.CreateHabitRequest
+import com.example.my_application.model.CreateCustomScheduleRequest
+import com.example.my_application.model.CreateRecurringScheduleRequest
+import com.example.my_application.model.CreateWeekdayScheduleRequest
+import com.example.my_application.model.Profile
+import com.example.my_application.model.HabitCategory
+import com.example.my_application.model.CreateProgressRequest
+import com.example.my_application.model.ProgressResponseDto
 import retrofit2.Response
 import retrofit2.http.Body
 import retrofit2.http.POST
 import retrofit2.http.GET
 import retrofit2.http.Query
+import retrofit2.http.Path
+import retrofit2.http.DELETE
 
 interface AuthApiService {
     @POST("/auth/local/signin")
     suspend fun login(@Body request: AuthRequest): Response<AuthResponse>
+
+    @POST("/auth/local/signup")
+    suspend fun register(@Body request: RegisterRequest): Response<AuthResponse>
+
+    @GET("/profile")
+    suspend fun getProfile(): Profile
+
     @GET("/schedule/day")
     suspend fun getScheduleByDay(@Query("date") day: String):
             List<ScheduleResponse>
+    @GET("/schedule/{id}")
+    suspend fun getScheduleById(@Path("id") id: Long): ScheduleResponse
+    @GET("/habit")
+    suspend fun getHabits(): List<HabitResponse>
+    @DELETE("/schedule/{id}")
+    suspend fun deleteSchedule(@Path("id") id: Long): Response<Unit>
+    @GET("/habit/categories")
+    suspend fun getHabitCategories(): List<HabitCategory>
+    @POST("/habit")
+    suspend fun createHabit(@Body request: CreateHabitRequest): HabitResponse
+    @POST("/schedule/custom")
+    suspend fun createCustomSchedule(@Body request: CreateCustomScheduleRequest): ScheduleResponse
+    @POST("/schedule/recurring")
+    suspend fun createRecurringSchedule(@Body request: CreateRecurringScheduleRequest): List<ScheduleResponse>
+    @POST("/schedule/recurring/weekdays")
+    suspend fun createWeekdaySchedule(@Body request: CreateWeekdayScheduleRequest): List<ScheduleResponse>
+    @POST("/progress")
+    suspend fun createProgress(@Body request: CreateProgressRequest): ProgressResponseDto
 }

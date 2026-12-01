@@ -1,0 +1,304 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/splash_background"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Create schedule"
+            android:textColor="@color/progr3ss_green"
+            android:textSize="28sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Choose a habit and set up your routine."
+            android:textColor="@color/progr3ss_green"
+            android:textSize="14sp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="28dp"
+            android:layout_marginBottom="8dp"
+            android:text="Habit"
+            android:textColor="@color/progr3ss_green"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+        <GridLayout
+            android:id="@+id/gridHabits"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:alignmentMode="alignMargins"
+            android:columnCount="3"
+            android:columnOrderPreserved="true"
+            android:rowOrderPreserved="false" />
+
+        <Button
+            android:id="@+id/btnAddHabit"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:background="@drawable/login_button_background"
+            android:backgroundTint="@null"
+            android:text="Add habit"
+            android:textColor="@color/progr3ss_black"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:layout_marginBottom="8dp"
+            android:text="Start time"
+            android:textColor="@color/progr3ss_green"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/btnPickTime"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/login_input_background"
+            android:backgroundTint="@null"
+            android:gravity="start|center_vertical"
+            android:minHeight="52dp"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            android:text="Choose start time"
+            android:textAllCaps="false"
+            android:textColor="@color/progr3ss_green" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:layout_marginBottom="8dp"
+            android:text="Repeat"
+            android:textColor="@color/progr3ss_green"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+        <GridLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:alignmentMode="alignMargins"
+            android:columnCount="2"
+            android:columnOrderPreserved="true"
+            android:rowOrderPreserved="false">
+
+            <Button
+                android:id="@+id/btnRepeatEveryDay"
+                android:layout_width="0dp"
+                android:layout_height="56dp"
+                android:layout_columnWeight="1"
+                android:layout_margin="4dp"
+                android:background="@drawable/login_input_background"
+                android:backgroundTint="@null"
+                android:text="Every day"
+                android:textAllCaps="false"
+                android:textColor="@color/progr3ss_green" />
+
+            <Button
+                android:id="@+id/btnRepeatWeekdays"
+                android:layout_width="0dp"
+                android:layout_height="56dp"
+                android:layout_columnWeight="1"
+                android:layout_margin="4dp"
+                android:background="@drawable/login_input_background"
+                android:backgroundTint="@null"
+                android:text="Weekdays"
+                android:textAllCaps="false"
+                android:textColor="@color/progr3ss_green" />
+
+            <Button
+                android:id="@+id/btnRepeatWeekends"
+                android:layout_width="0dp"
+                android:layout_height="56dp"
+                android:layout_columnWeight="1"
+                android:layout_margin="4dp"
+                android:background="@drawable/login_input_background"
+                android:backgroundTint="@null"
+                android:text="Weekends"
+                android:textAllCaps="false"
+                android:textColor="@color/progr3ss_green" />
+
+            <Button
+                android:id="@+id/btnRepeatCustom"
+                android:layout_width="0dp"
+                android:layout_height="56dp"
+                android:layout_columnWeight="1"
+                android:layout_margin="4dp"
+                android:background="@drawable/login_input_background"
+                android:backgroundTint="@null"
+                android:text="Custom"
+                android:textAllCaps="false"
+                android:textColor="@color/progr3ss_green" />
+        </GridLayout>
+
+        <LinearLayout
+            android:id="@+id/layoutCustomRepeat"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:layout_marginBottom="8dp"
+                android:text="Choose days"
+                android:textColor="@color/progr3ss_green"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <HorizontalScrollView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fillViewport="true"
+                android:scrollbars="none">
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <CheckBox
+                        android:id="@+id/checkMonday"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:buttonTint="@color/progr3ss_green"
+                        android:text="M"
+                        android:textColor="@color/progr3ss_green" />
+
+                    <CheckBox
+                        android:id="@+id/checkTuesday"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:buttonTint="@color/progr3ss_green"
+                        android:text="T"
+                        android:textColor="@color/progr3ss_green" />
+
+                    <CheckBox
+                        android:id="@+id/checkWednesday"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:buttonTint="@color/progr3ss_green"
+                        android:text="W"
+                        android:textColor="@color/progr3ss_green" />
+
+                    <CheckBox
+                        android:id="@+id/checkThursday"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:buttonTint="@color/progr3ss_green"
+                        android:text="Th"
+                        android:textColor="@color/progr3ss_green" />
+
+                    <CheckBox
+                        android:id="@+id/checkFriday"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:buttonTint="@color/progr3ss_green"
+                        android:text="F"
+                        android:textColor="@color/progr3ss_green" />
+
+                    <CheckBox
+                        android:id="@+id/checkSaturday"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:buttonTint="@color/progr3ss_green"
+                        android:text="Sa"
+                        android:textColor="@color/progr3ss_green" />
+
+                    <CheckBox
+                        android:id="@+id/checkSunday"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:buttonTint="@color/progr3ss_green"
+                        android:text="Su"
+                        android:textColor="@color/progr3ss_green" />
+                </LinearLayout>
+            </HorizontalScrollView>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:layout_marginBottom="8dp"
+                android:text="Number of weeks to repeat"
+                android:textColor="@color/progr3ss_green"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <EditText
+                android:id="@+id/etNumberOfWeeks"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:background="@drawable/login_input_background"
+                android:hint="4"
+                android:inputType="number"
+                android:text="4"
+                android:padding="16dp"
+                android:textColor="@color/progr3ss_green"
+                android:textColorHint="@color/progr3ss_green" />
+        </LinearLayout>
+
+        <EditText
+            android:id="@+id/etDuration"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:background="@drawable/login_input_background"
+            android:hint="Duration (minutes)"
+            android:inputType="number"
+            android:padding="16dp"
+            android:textColor="@color/progr3ss_green"
+            android:textColorHint="@color/progr3ss_green" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="28dp"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/btnCancel"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="8dp"
+                android:layout_weight="1"
+                android:background="@drawable/secondary_button_background"
+                android:backgroundTint="@null"
+                android:text="Cancel"
+                android:textColor="@color/progr3ss_light_green"
+                android:textStyle="bold" />
+
+            <Button
+                android:id="@+id/btnCreate"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:layout_weight="1"
+                android:background="@drawable/secondary_button_background"
+                android:backgroundTint="@null"
+                android:text="Create"
+                android:textColor="@color/progr3ss_light_green"
+                android:textStyle="bold" />
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

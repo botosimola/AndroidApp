@@ -2,11 +2,12 @@
 package com.example.my_application.ui.auth
 
 import android.os.Bundle
-import android.util.Log
+import android.util.Patterns
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
+import androidx.core.widget.doOnTextChanged
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
@@ -29,41 +30,63 @@ class LoginFragment : Fragment() {
     }
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        binding.btnLogin.setOnClickListener {
-            val email = binding.emailInput.text.toString()
-            val password = binding.passwordInput.text.toString()
-            Log.d("LoginFragment", "Login requested for: $email")
-            if (email.isEmpty() || password.isEmpty()) {
-                Toast.makeText(context, "Email and Password are required",
-                    Toast.LENGTH_SHORT).show()
-            } else {
-                viewModel.login(email, password)
-            }
+        val sessionManager = SessionManager(requireContext().applicationContext)
+        if (sessionManager.fetchAuthToken() != null) {
+            findNavController().navigate(R.id.action_loginFragment_to_homeFragment)
+            return
         }
-        viewModel.authResult.observe(viewLifecycleOwner) { result ->
-            Log.d("LoginFragment", "authResult: $result")
-            result.onSuccess { authResponse ->
-                Toast.makeText(
-                    requireContext(),
-                    "Welcome ${authResponse.user.profile.username}",
-                    Toast.LENGTH_LONG
-                ).show()
-                val session = SessionManager(requireContext().applicationContext)
-                session.saveAuthToken(authResponse.tokens.accessToken)
 
+        binding.registerModeButton.setOnClickListener {
+            findNavController().navigate(R.id.action_loginFragment_to_registerFragment)
+        }
+        binding.emailInput.doOnTextChanged { _, _, _, _ ->
+            binding.emailInput.setBackgroundResource(R.drawable.login_input_background)
+        }
+        binding.passwordInput.doOnTextChanged { _, _, _, _ ->
+            binding.passwordInput.setBackgroundResource(R.drawable.login_input_background)
+        }
+
+        binding.btnLogin.setOnClickListener {
+            val email = binding.emailInput.text.toString().trim()
+            val password = binding.passwordInput.text.toString()
+            binding.emailInput.setBackgroundResource(R.drawable.login_input_background)
+            binding.passwordInput.setBackgroundResource(R.drawable.login_input_background)
+
+            var valid = true
+            if (email.isEmpty() || !Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
+                binding.emailInput.setBackgroundResource(R.drawable.login_input_error_background)
+                valid = false
+            }
+            if (password.isEmpty()) {
+                binding.passwordInput.setBackgroundResource(R.drawable.login_input_error_background)
+                valid = false
+            }
+            if (valid) viewModel.login(email, password)
+        }
+
+        viewModel.authResult.observe(viewLifecycleOwner) { result ->
+            result.onSuccess { authResponse ->
+                SessionManager(requireContext().applicationContext)
+                    .saveAuthToken(authResponse.tokens.accessToken)
                 findNavController().navigate(R.id.action_loginFragment_to_homeFragment)
             }.onFailure { error ->
-                Toast.makeText(
-                    requireContext(),
-                    "Login failed: ${error.message}",
-                    Toast.LENGTH_LONG
-                ).show()
+                val message = error.message.orEmpty()
+                when {
+                    message.contains("HTTP_401") || message.contains("HTTP_403") ->
+                        binding.passwordInput.setBackgroundResource(R.drawable.login_input_error_background)
+                    message.contains("HTTP_400") || message.contains("HTTP_404") || message.contains("HTTP_422") ->
+                        binding.emailInput.setBackgroundResource(R.drawable.login_input_error_background)
+                    else -> {
+                        binding.emailInput.setBackgroundResource(R.drawable.login_input_error_background)
+                        binding.passwordInput.setBackgroundResource(R.drawable.login_input_error_background)
+                    }
+                }
+                Toast.makeText(requireContext(), "Login failed", Toast.LENGTH_LONG).show()
             }
         }
     }
     override fun onDestroyView() {
         super.onDestroyView()
-        // Avoid memory leaks
         _binding = null
     }
 }

@@ -33,6 +33,7 @@ class MainActivity : AppCompatActivity() {
         // Hook up BottomNavigationView via binding
         binding.bottomNav.setupWithNavController(navController)
         navController.addOnDestinationChangedListener { _, destination, _ ->
+            supportActionBar?.hide()
             binding.bottomNav.visibility = when (destination.id) {
                 R.id.loginFragment, R.id.registerFragment -> View.GONE
                 else -> View.VISIBLE

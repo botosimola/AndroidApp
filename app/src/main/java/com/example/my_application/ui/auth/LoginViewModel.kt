@@ -25,11 +25,22 @@ class AuthViewModel(application: Application) :
             }
         }
     }
+    fun register(username: String, email: String, password: String) {
+        viewModelScope.launch {
+            try {
+                val response = repository.register(username, email, password)
+                handleResponse(response)
+            } catch (e: Exception) {
+                _authResult.postValue(Result.failure(e))
+            }
+        }
+    }
+
     private fun handleResponse(response: Response<AuthResponse>) {
         if (response.isSuccessful && response.body() != null) {
             _authResult.postValue(Result.success(response.body()!!))
         } else {
-            _authResult.postValue(Result.failure(Exception("Auth failed: ${response.code()}")))
+            _authResult.postValue(Result.failure(Exception("HTTP_${response.code()}")))
         }
     }
 }

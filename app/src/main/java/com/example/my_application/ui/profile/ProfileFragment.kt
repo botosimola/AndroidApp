@@ -5,11 +5,18 @@ import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.fragment.app.viewModels
+import androidx.navigation.fragment.findNavController
 import com.example.my_application.R
+import com.example.my_application.databinding.FragmentLoginBinding
+import com.example.my_application.databinding.FragmentProfileBinding
 
 class ProfileFragment : Fragment() {
 
+    private var _binding: FragmentProfileBinding? = null
+    private val binding get() = _binding!!
 
+    private val viewModel: ProfileViewModel by viewModels()
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
     }
@@ -18,11 +25,31 @@ class ProfileFragment : Fragment() {
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View? {
-        // Inflate the layout for this fragment
-        val view = inflater.inflate(R.layout.fragment_profile, container, false)
-        //val binding = FragmentProfileBinding.bind(view)
-        return view
+        // Inflate binding
+        _binding = FragmentProfileBinding.inflate(inflater, container, false)
+        return binding.root
     }
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+        viewModel.getProfile()
+        setupObservers()
+        binding.btnAddHabit.setOnClickListener {
+            findNavController().navigate(R.id.action_profileFragment_to_addHabitFragment)
+        }
+    }
+    private fun setupObservers(){
+        viewModel.profile.observe(viewLifecycleOwner) { profile ->
+            profile.onSuccess { profile ->
+                binding.tvProfileName.text = profile.username
+                binding.tvProfileEmail.text = profile.email
+            }.onFailure { error ->
+                // Handle error
+            }
+        }
 
-
+    }
+    override fun onDestroyView() {
+        super.onDestroyView()
+        _binding = null
+    }
 }

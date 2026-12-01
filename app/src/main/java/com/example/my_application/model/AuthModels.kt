@@ -6,6 +6,14 @@ data class AuthRequest(
     @SerializedName("password")
     val password: String
 )
+data class RegisterRequest(
+    @SerializedName("username")
+    val username: String,
+    @SerializedName("email")
+    val email: String,
+    @SerializedName("password")
+    val password: String
+)
 data class AuthResponse(
     @SerializedName("message")
     val message: String,

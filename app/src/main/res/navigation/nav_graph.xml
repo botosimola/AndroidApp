@@ -9,12 +9,50 @@
         android:id="@+id/homeFragment"
         android:name="com.example.my_application.ui.home.HomeFragment"
         android:label="fragment_home"
-        tools:layout="@layout/fragment_home" />
+        tools:layout="@layout/fragment_home">
+        <action
+            android:id="@+id/action_homeFragment_to_scheduleDetailsFragment"
+            app:destination="@id/scheduleDetailsFragment" />
+        <action
+            android:id="@+id/action_homeFragment_to_createScheduleFragment"
+            app:destination="@id/createScheduleFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/addProgressFragment"
+        android:name="com.example.my_application.ui.home.AddProgressFragment"
+        android:label="AddProgressFragment"
+        tools:layout="@layout/fragment_add_progress" />
+    <fragment
+        android:id="@+id/scheduleDetailsFragment"
+        android:name="com.example.my_application.ui.home.ScheduleDetailsFragment"
+        android:label="Schedule Details"
+        tools:layout="@layout/fragment_schedule_details">
+        <action
+            android:id="@+id/action_scheduleDetailsFragment_to_addProgressFragment"
+            app:destination="@id/addProgressFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/addHabitFragment"
+        android:name="com.example.my_application.ui.home.AddHabitFragment"
+        android:label="AddHabitFragment"
+        tools:layout="@layout/fragment_add_habit" />
+    <fragment
+        android:id="@+id/createScheduleFragment"
+        android:name="com.example.my_application.ui.home.CreateScheduleFragment"
+        android:label="CreateScheduleFragment">
+        <action
+            android:id="@+id/action_createScheduleFragment_to_addHabitFragment"
+            app:destination="@id/addHabitFragment" />
+    </fragment>
     <fragment
         android:id="@+id/profileFragment"
         android:name="com.example.my_application.ui.profile.ProfileFragment"
         android:label="fragment_profile"
-        tools:layout="@layout/fragment_profile" />
+        tools:layout="@layout/fragment_profile">
+        <action
+            android:id="@+id/action_profileFragment_to_addHabitFragment"
+            app:destination="@id/addHabitFragment" />
+    </fragment>
     <fragment
         android:id="@+id/registerFragment"
         android:name="com.example.my_application.ui.auth.RegisterFragment"
@@ -22,13 +60,23 @@
         tools:layout="@layout/fragment_register">
         <action
             android:id="@+id/action_registerFragment_to_loginFragment"
-            app:destination="@id/loginFragment" />
+            app:destination="@id/loginFragment"
+            app:popUpTo="@id/loginFragment"
+            app:popUpToInclusive="true" />
+        <action
+            android:id="@+id/action_registerFragment_to_homeFragment"
+            app:destination="@id/homeFragment"
+            app:popUpTo="@id/loginFragment"
+            app:popUpToInclusive="true" />
     </fragment>
     <fragment
         android:id="@+id/loginFragment"
         android:name="com.example.my_application.ui.auth.LoginFragment"
         android:label="fragment_login"
         tools:layout="@layout/fragment_login">
+        <action
+            android:id="@+id/action_loginFragment_to_registerFragment"
+            app:destination="@id/registerFragment" />
         <action
             android:id="@+id/action_loginFragment_to_homeFragment"
             app:destination="@id/homeFragment"
