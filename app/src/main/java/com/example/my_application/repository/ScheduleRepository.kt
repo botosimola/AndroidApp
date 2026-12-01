@@ -27,4 +27,6 @@ public class ScheduleRepository(context:Context) {
             throw Exception("HTTP_${response.code()}")
         }
     }
+    suspend fun updateSchedule(id: Long, request: UpdateScheduleRequest): ScheduleResponse =
+        api.updateSchedule(id, request)
 }

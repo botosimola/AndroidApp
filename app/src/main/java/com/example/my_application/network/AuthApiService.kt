@@ -20,6 +20,8 @@ import retrofit2.http.GET
 import retrofit2.http.Query
 import retrofit2.http.Path
 import retrofit2.http.DELETE
+import com.example.my_application.model.UpdateScheduleRequest
+import retrofit2.http.PATCH
 
 interface AuthApiService {
     @POST("/auth/local/signin")
@@ -52,4 +54,9 @@ interface AuthApiService {
     suspend fun createWeekdaySchedule(@Body request: CreateWeekdayScheduleRequest): List<ScheduleResponse>
     @POST("/progress")
     suspend fun createProgress(@Body request: CreateProgressRequest): ProgressResponseDto
+    @PATCH("/schedule/{id}")
+    suspend fun updateSchedule(
+        @Path("id") id: Long,
+        @Body request: UpdateScheduleRequest
+    ): ScheduleResponse
 }

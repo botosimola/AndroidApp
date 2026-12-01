@@ -109,4 +109,10 @@ data class CreateWeekdayScheduleRequest(
     val participantIds: List<Long> = emptyList(),
     val notes: String? = null
 )
-
+data class UpdateScheduleRequest(
+    @SerializedName("start_time") val startTime: String? = null,
+    @SerializedName("end_time") val endTime: String? = null,
+    @SerializedName("duration_minutes") val durationMinutes: Int? = null,
+    val status: String? = null,
+    val notes: String? = null
+)

@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/splash_background"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Edit schedule"
+            android:textColor="@color/progr3ss_light_green"
+            android:textSize="28sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:layout_marginBottom="8dp"
+            android:text="Start time"
+            android:textColor="@color/progr3ss_green"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/btnEditStartTime"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/login_input_background"
+            android:backgroundTint="@null"
+            android:gravity="start|center_vertical"
+            android:minHeight="52dp"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            android:textAllCaps="false"
+            android:textColor="@color/progr3ss_green" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:layout_marginBottom="8dp"
+            android:text="End time"
+            android:textColor="@color/progr3ss_green"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/btnEditEndTime"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/login_input_background"
+            android:backgroundTint="@null"
+            android:gravity="start|center_vertical"
+            android:minHeight="52dp"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            android:textAllCaps="false"
+            android:textColor="@color/progr3ss_green" />
+
+        <EditText
+            android:id="@+id/etEditDuration"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:background="@drawable/login_input_background"
+            android:hint="Duration (minutes)"
+            android:inputType="number"
+            android:padding="16dp"
+            android:textColor="@color/progr3ss_light_green"
+            android:textColorHint="@color/progr3ss_green" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:layout_marginBottom="8dp"
+            android:text="Status"
+            android:textColor="@color/progr3ss_light_green"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+        <RadioGroup
+            android:id="@+id/rgStatus"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <RadioButton
+                android:id="@+id/rbPlanned"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:buttonTint="@color/progr3ss_green"
+                android:text="Planned"
+                android:textColor="@color/progr3ss_green" />
+
+            <RadioButton
+                android:id="@+id/rbCompleted"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:buttonTint="@color/progr3ss_green"
+                android:text="Completed"
+                android:textColor="@color/progr3ss_green" />
+
+            <RadioButton
+                android:id="@+id/rbSkipped"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:buttonTint="@color/progr3ss_green"
+                android:text="Skipped"
+                android:textColor="@color/progr3ss_green" />
+        </RadioGroup>
+
+        <EditText
+            android:id="@+id/etEditNotes"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:background="@drawable/login_input_background"
+            android:gravity="top|start"
+            android:hint="Notes"
+            android:inputType="textCapSentences|textMultiLine"
+            android:minLines="3"
+            android:padding="16dp"
+            android:textColor="@color/progr3ss_light_green"
+            android:textColorHint="@color/progr3ss_green" />
+
+        <Button
+            android:id="@+id/btnSaveSchedule"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="28dp"
+            android:background="@drawable/login_button_background"
+            android:backgroundTint="@null"
+            android:text="Save"
+            android:textColor="@color/progr3ss_black"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/btnCancelEdit"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/secondary_button_background"
+            android:backgroundTint="@null"
+            android:text="Cancel"
+            android:textColor="@color/progr3ss_light_green"
+            android:textStyle="bold" />
+    </LinearLayout>
+</ScrollView>

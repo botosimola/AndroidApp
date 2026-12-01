@@ -30,7 +30,15 @@
         <action
             android:id="@+id/action_scheduleDetailsFragment_to_addProgressFragment"
             app:destination="@id/addProgressFragment" />
+        <action
+            android:id="@+id/action_scheduleDetailsFragment_to_editScheduleFragment"
+            app:destination="@id/editScheduleFragment" />
     </fragment>
+    <fragment
+        android:id="@+id/editScheduleFragment"
+        android:name="com.example.my_application.ui.home.EditScheduleFragment"
+        android:label="EditScheduleFragment"
+        tools:layout="@layout/fragment_edit_schedule" />
     <fragment
         android:id="@+id/addHabitFragment"
         android:name="com.example.my_application.ui.home.AddHabitFragment"

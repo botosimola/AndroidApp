@@ -27,18 +27,18 @@
                 android:textSize="28sp"
                 android:textStyle="bold" />
 
-            <TextView
+            <ImageView
                 android:id="@+id/btnMenu"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:rotation="90"
+                android:src="@drawable/ic_other"
+                android:tint="@color/progr3ss_light_green"
+                android:background="?attr/selectableItemBackgroundBorderless"
                 android:clickable="true"
                 android:contentDescription="Options"
                 android:focusable="true"
-                android:padding="12dp"
-                android:text="⋮"
-                android:textColor="@color/progr3ss_light_green"
-                android:textSize="28sp"
-                android:textStyle="bold" />
+                android:padding="12dp" />
         </LinearLayout>
 
         <TextView

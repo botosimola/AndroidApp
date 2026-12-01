@@ -3,9 +3,12 @@ package com.example.my_application.utils
 import com.google.gson.*
 import java.lang.reflect.Type
 import java.time.LocalDateTime
-import java.time.format.DateTimeFormatter
+import java.time.OffsetDateTime
+import java.time.ZoneId
+
 class LocalDateTimeAdapter : JsonDeserializer<LocalDateTime>,
     JsonSerializer<LocalDateTime> {
+
     override fun deserialize(
         json: JsonElement,
         typeOfT: Type?,
@@ -13,18 +16,23 @@ class LocalDateTimeAdapter : JsonDeserializer<LocalDateTime>,
     ): LocalDateTime {
         val dateString = json.asString
         return try {
-            LocalDateTime.parse(dateString,
-                DateTimeFormatter.ISO_DATE_TIME)
+            // Z vagy +hh:mm végződés: UTC-ből helyi időre váltunk
+            OffsetDateTime.parse(dateString)
+                .atZoneSameInstant(ZoneId.systemDefault())
+                .toLocalDateTime()
         } catch (e: Exception) {
-            // Handle time zone Z (UTC) properly by removing 'Z' if present
-            LocalDateTime.parse(dateString.replace("Z", ""))
+            // időzóna nélküli string: úgy olvassuk, ahogy van
+            LocalDateTime.parse(dateString)
         }
     }
+
     override fun serialize(
         src: LocalDateTime?,
         typeOfSrc: Type?,
         context: JsonSerializationContext?
     ): JsonElement {
-        return JsonPrimitive(src?.format(DateTimeFormatter.ISO_DATE_TIME))
+        return JsonPrimitive(
+            src?.atZone(ZoneId.systemDefault())?.toInstant()?.toString()
+        )
     }
 }

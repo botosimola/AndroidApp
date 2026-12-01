@@ -55,9 +55,19 @@ class ScheduleDetailsFragment : Fragment() {
         }
         binding.btnMenu.setOnClickListener { anchor ->
             PopupMenu(requireContext(), anchor).apply {
-                menu.add("Delete")
-                setOnMenuItemClickListener {
-                    showDeleteDialog(scheduleId)
+                menu.add(0, 1, 0, "Edit")
+                menu.add(0, 2, 1, "Delete")
+                setOnMenuItemClickListener { item ->
+                    when (item.itemId) {
+                        1 -> {
+                            val args = Bundle().apply { putLong("scheduleId", scheduleId) }
+                            findNavController().navigate(
+                                R.id.action_scheduleDetailsFragment_to_editScheduleFragment,
+                                args
+                            )
+                        }
+                        2 -> showDeleteDialog(scheduleId)
+                    }
                     true
                 }
                 show()
