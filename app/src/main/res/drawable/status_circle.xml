@@ -5,8 +5,8 @@
         android:drawable="@drawable/ic_completed" />
     <item>
         <shape android:shape="oval">
-            <solid android:color="#00000000" />
-            <stroke android:width="2dp" android:color="@color/progr3ss_green" />
+            <solid android:color="#2635D66F" />
+            <stroke android:width="3dp" android:color="@color/progr3ss_lime" />
         </shape>
     </item>
 </selector>

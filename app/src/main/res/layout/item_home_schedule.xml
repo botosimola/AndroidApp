@@ -55,7 +55,8 @@
             android:id="@+id/statusCheck"
             android:layout_width="32dp"
             android:layout_height="32dp"
-            android:button="@drawable/status_circle"
-            android:buttonTint="@null" />
+            android:button="@drawable/status_check_selector"
+            android:buttonTint="@null"
+            android:background="@null" />
     </LinearLayout>
 </com.google.android.material.card.MaterialCardView>

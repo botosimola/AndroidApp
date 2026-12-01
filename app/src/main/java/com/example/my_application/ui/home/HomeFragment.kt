@@ -72,12 +72,8 @@ class HomeFragment : Fragment() {
                     args
                 )
             },
-            onStatusChanged = { _, isChecked ->
-                Toast.makeText(
-                    requireContext(),
-                    if (isChecked) "Marked as completed" else "Marked as not completed",
-                    Toast.LENGTH_SHORT
-                ).show()
+            onStatusChanged = { schedule, isChecked ->
+                viewModel.updateStatus(schedule, isChecked)
             }
         )
         binding.rvSchedules.layoutManager = LinearLayoutManager(requireContext())
