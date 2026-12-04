@@ -5,6 +5,9 @@ import android.util.Log
 import android.view.View
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.navigation.fragment.NavHostFragment
 import androidx.navigation.ui.AppBarConfiguration
 import androidx.navigation.ui.setupActionBarWithNavController
@@ -18,6 +21,16 @@ class MainActivity : AppCompatActivity() {
         enableEdgeToEdge()
         val binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        ViewCompat.setOnApplyWindowInsetsListener(binding.root) { _, windowInsets ->
+            val bottomInset = windowInsets.getInsets(
+                WindowInsetsCompat.Type.navigationBars()
+            ).bottom
+            (binding.bottomNav.layoutParams as ConstraintLayout.LayoutParams).apply {
+                bottomMargin = bottomInset
+                binding.bottomNav.layoutParams = this
+            }
+            windowInsets
+        }
         title = TAG
         Log.d(TAG, "onCreate: MainActivity created")
         //binding.textView.text = intent.getStringExtra("message")

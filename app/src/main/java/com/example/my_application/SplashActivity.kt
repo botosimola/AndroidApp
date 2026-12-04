@@ -18,9 +18,9 @@ class SplashActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        supportActionBar?.hide()
         val binding = ActivitySplashBinding.inflate(layoutInflater)
         setContentView(binding.root)
-        title = tag
         Log.d(tag, "onCreate: SplashActivity created")
 
         binding.logo.alpha = 0f

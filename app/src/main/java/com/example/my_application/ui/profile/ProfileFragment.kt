@@ -10,7 +10,7 @@ import androidx.navigation.fragment.findNavController
 import com.example.my_application.R
 import com.example.my_application.databinding.FragmentLoginBinding
 import com.example.my_application.databinding.FragmentProfileBinding
-
+import androidx.appcompat.app.AlertDialog
 class ProfileFragment : Fragment() {
 
     private var _binding: FragmentProfileBinding? = null
@@ -36,6 +36,17 @@ class ProfileFragment : Fragment() {
         binding.btnAddHabit.setOnClickListener {
             findNavController().navigate(R.id.action_profileFragment_to_addHabitFragment)
         }
+        binding.btnEditProfile.setOnClickListener {
+            findNavController().navigate(R.id.action_profileFragment_to_editProfileFragment)
+        }
+        binding.btnLogout.setOnClickListener {
+            AlertDialog.Builder(requireContext())
+                .setTitle("Log out")
+                .setMessage("Are you sure you want to log out?")
+                .setPositiveButton("Log out") { _, _ -> viewModel.logout() }
+                .setNegativeButton("Cancel", null)
+                .show()
+        }
     }
     private fun setupObservers(){
         viewModel.profile.observe(viewLifecycleOwner) { profile ->
@@ -44,6 +55,11 @@ class ProfileFragment : Fragment() {
                 binding.tvProfileEmail.text = profile.email
             }.onFailure { error ->
                 // Handle error
+            }
+        }
+        viewModel.loggedOut.observe(viewLifecycleOwner) { done ->
+            if (done) {
+                findNavController().navigate(R.id.action_profileFragment_to_loginFragment)
             }
         }
 

@@ -83,14 +83,34 @@
             android:textColor="@color/progr3ss_light_green"
             android:textSize="14sp" />
 
-        <TextView
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="24dp"
-            android:text="Notes"
-            android:textColor="@color/progr3ss_light_green"
-            android:textSize="18sp"
-            android:textStyle="bold" />
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Notes"
+                android:textColor="@color/progr3ss_light_green"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/btnEditNotes"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:clickable="true"
+                android:focusable="true"
+                android:padding="8dp"
+                android:text="Edit"
+                android:textColor="@color/progr3ss_green"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+        </LinearLayout>
 
         <TextView
             android:id="@+id/tvNotes"
@@ -100,6 +120,53 @@
             android:textColor="@color/progr3ss_green"
             android:textSize="16sp" />
 
+        <EditText
+            android:id="@+id/etNotes"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/login_input_background"
+            android:gravity="top|start"
+            android:hint="Notes"
+            android:inputType="textCapSentences|textMultiLine"
+            android:minLines="3"
+            android:padding="16dp"
+            android:textColor="@color/progr3ss_light_green"
+            android:textColorHint="@color/progr3ss_green"
+            android:visibility="gone" />
+
+        <LinearLayout
+            android:id="@+id/layoutNotesButtons"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:orientation="horizontal"
+            android:visibility="gone">
+
+            <Button
+                android:id="@+id/btnCancelNotes"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="8dp"
+                android:layout_weight="1"
+                android:background="@drawable/secondary_button_background"
+                android:backgroundTint="@null"
+                android:text="Cancel"
+                android:textColor="@color/progr3ss_light_green"
+                android:textStyle="bold" />
+
+            <Button
+                android:id="@+id/btnSaveNotes"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:layout_weight="1"
+                android:background="@drawable/login_button_background"
+                android:backgroundTint="@null"
+                android:text="Save"
+                android:textColor="@color/progr3ss_black"
+                android:textStyle="bold" />
+        </LinearLayout>
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

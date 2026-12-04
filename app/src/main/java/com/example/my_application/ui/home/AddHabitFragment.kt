@@ -61,16 +61,16 @@ class AddHabitFragment : Fragment() {
             val goal = binding.etHabitGoal.text.toString()
 
             if (name.isBlank()) {
-                binding.etHabitName.error = "A név kötelező"
+                binding.etHabitName.error = "Name is required"
                 return@setOnClickListener
             }
             if (goal.isBlank()) {
-                binding.etHabitGoal.error = "A cél kötelező"
+                binding.etHabitGoal.error = "Goal is required"
                 return@setOnClickListener
             }
             val categoryId = selectedCategoryId
             if (categoryId == null) {
-                Toast.makeText(requireContext(), "A kategóriák még nem töltődtek be", Toast.LENGTH_SHORT).show()
+                Toast.makeText(requireContext(), "Categories have not loaded yet", Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
             }
 

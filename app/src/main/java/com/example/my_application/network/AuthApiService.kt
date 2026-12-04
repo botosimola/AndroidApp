@@ -22,6 +22,8 @@ import retrofit2.http.Path
 import retrofit2.http.DELETE
 import com.example.my_application.model.UpdateScheduleRequest
 import retrofit2.http.PATCH
+import com.example.my_application.model.UpdateProfileRequest
+
 
 interface AuthApiService {
     @POST("/auth/local/signin")
@@ -59,4 +61,8 @@ interface AuthApiService {
         @Path("id") id: Long,
         @Body request: UpdateScheduleRequest
     ): ScheduleResponse
+    @POST("/auth/local/logout")
+    suspend fun logout(): Response<Unit>
+    @PATCH("/profile")
+    suspend fun updateProfile(@Body request: UpdateProfileRequest): Profile
 }

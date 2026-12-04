@@ -27,6 +27,10 @@ class ScheduleDetailsFragment : Fragment() {
     private val viewModel: ScheduleDetailsViewModel by viewModels()
     private var currentCategory: String? = null
 
+    private var scheduleId = 0L
+    private var currentNotes: String = ""
+    private var autoCompleteTried = false
+
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
@@ -37,7 +41,7 @@ class ScheduleDetailsFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        val scheduleId = arguments?.getLong("scheduleId") ?: 0L
+        scheduleId = arguments?.getLong("scheduleId") ?: 0L
         binding.tvDetailTitle.text = arguments?.getString("habitName") ?: "Schedule"
 
         setupObservers()
@@ -73,6 +77,11 @@ class ScheduleDetailsFragment : Fragment() {
                 show()
             }
         }
+        binding.btnEditNotes.setOnClickListener { setNotesEditMode(true) }
+        binding.btnCancelNotes.setOnClickListener { setNotesEditMode(false) }
+        binding.btnSaveNotes.setOnClickListener {
+            viewModel.saveNotes(scheduleId, binding.etNotes.text.toString())
+        }
 
     }
 
@@ -92,6 +101,14 @@ class ScheduleDetailsFragment : Fragment() {
                 Toast.makeText(requireContext(), error.message, Toast.LENGTH_SHORT).show()
             }
         }
+        viewModel.notesResult.observe(viewLifecycleOwner) { result ->
+            result.onSuccess {
+                setNotesEditMode(false)
+                viewModel.loadSchedule(scheduleId)
+            }.onFailure { error ->
+                Toast.makeText(requireContext(), error.message, Toast.LENGTH_SHORT).show()
+            }
+        }
     }
 
     private fun showSchedule(schedule: ScheduleResponse) {
@@ -101,6 +118,7 @@ class ScheduleDetailsFragment : Fragment() {
         binding.tvHabitDescription.text =
             schedule.habit?.description?.takeIf { it.isNotBlank() } ?: "No description"
         binding.tvHabitGoal.text = "Goal: ${schedule.habit?.goal ?: "-"}"
+        currentNotes = schedule.notes.orEmpty()
         binding.tvNotes.text = schedule.notes?.takeIf { it.isNotBlank() } ?: "No notes"
 
         val progress = schedule.progress.orEmpty()
@@ -116,6 +134,15 @@ class ScheduleDetailsFragment : Fragment() {
             val percent = ((logged / duration) * 100).toInt().coerceIn(0, 100)
             binding.progressDetail.progress = percent
             binding.tvProgressText.text = "$percent%  (${logged.toInt()} / $duration min)"
+            val status = schedule.status.orEmpty()
+            if (percent >= 100 &&
+                !status.equals("Completed", ignoreCase = true) &&
+                !status.equals("Skipped", ignoreCase = true) &&
+                !autoCompleteTried
+            ) {
+                autoCompleteTried = true
+                viewModel.markCompleted(scheduleId)
+            }
         } else {
             binding.progressDetail.progress = if (done) 100 else 0
             binding.tvProgressText.text = when {
@@ -149,6 +176,17 @@ class ScheduleDetailsFragment : Fragment() {
         textSize = 14f
         setTextColor(ContextCompat.getColor(requireContext(), R.color.progr3ss_green))
         setPadding(0, pad, 0, pad)
+    }
+    private fun setNotesEditMode(editing: Boolean) {
+        binding.tvNotes.visibility = if (editing) View.GONE else View.VISIBLE
+        binding.btnEditNotes.visibility = if (editing) View.GONE else View.VISIBLE
+        binding.etNotes.visibility = if (editing) View.VISIBLE else View.GONE
+        binding.layoutNotesButtons.visibility = if (editing) View.VISIBLE else View.GONE
+        if (editing) {
+            binding.etNotes.setText(currentNotes)
+            binding.etNotes.setSelection(binding.etNotes.text.length)
+            binding.etNotes.requestFocus()
+        }
     }
 
     private fun showDeleteDialog(scheduleId: Long) {

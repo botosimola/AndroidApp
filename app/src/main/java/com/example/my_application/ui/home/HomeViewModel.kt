@@ -40,13 +40,13 @@ class HomeViewModel(private val repository: ScheduleRepository) :
                     schedule.id,
                     UpdateScheduleRequest(status = newStatus)
                 )
-                // siker: a helyi listában átírjuk a státuszt, nincs újratöltés
+                // siker: a helyi listaban atirjuk a statuszt, nincs ujratoltes
                 _schedules.value = _schedules.value.orEmpty().map {
                     if (it.id == schedule.id) it.copy(status = newStatus) else it
                 }
             } catch (e: Exception) {
                 _errorMessage.value = e.message ?: "Failed to update status"
-                // hiba: újratöltjük a listát, hogy a pipa a valós állapotot mutassa
+                // hiba: ujratoltjuk a listat, hogy a pipa a valos allapotot mutassa
                 getScheduleByDay(currentDay)
             }
         }

@@ -13,4 +13,5 @@ class AuthRepository(context: Context) {
 
     suspend fun register(username: String, email: String, password: String) =
         api.register(RegisterRequest(username = username, email = email, password = password))
+    suspend fun logout() = api.logout()
 }

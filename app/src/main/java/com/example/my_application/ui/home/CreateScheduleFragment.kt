@@ -22,6 +22,7 @@ import com.example.my_application.R
 import com.example.my_application.databinding.FragmentCreateScheduleBinding
 import com.example.my_application.model.HabitResponse
 import java.time.LocalTime
+import com.example.my_application.utils.HabitUnits
 
 class CreateScheduleFragment : Fragment() {
 
@@ -133,7 +134,16 @@ class CreateScheduleFragment : Fragment() {
                 return@setOnClickListener
             }
 
-            val duration = binding.etDuration.text.toString().toIntOrNull()
+            val typedDuration = binding.etDuration.text.toString().toIntOrNull()
+            val category = habits.firstOrNull { it.id == habitId }?.category?.name
+            val duration = when {
+                typedDuration != null && typedDuration > 0 -> typedDuration
+                HabitUnits.isTime(category) -> {
+                    Toast.makeText(requireContext(), "Enter a duration (minutes)", Toast.LENGTH_SHORT).show()
+                    return@setOnClickListener
+                }
+                else -> 15
+            }
             viewModel.createSchedule(
                 habitId = habitId,
                 time = selectedTime,

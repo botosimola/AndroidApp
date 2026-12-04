@@ -16,12 +16,12 @@ class LocalDateTimeAdapter : JsonDeserializer<LocalDateTime>,
     ): LocalDateTime {
         val dateString = json.asString
         return try {
-            // Z vagy +hh:mm végződés: UTC-ből helyi időre váltunk
+            // Z vagy +hh:mm vegzodes: UTC-bol helyi idore valtunk
             OffsetDateTime.parse(dateString)
                 .atZoneSameInstant(ZoneId.systemDefault())
                 .toLocalDateTime()
         } catch (e: Exception) {
-            // időzóna nélküli string: úgy olvassuk, ahogy van
+            // idozona nelkuli string: ugy olvassuk, ahogy van
             LocalDateTime.parse(dateString)
         }
     }

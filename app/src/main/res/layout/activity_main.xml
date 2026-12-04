@@ -27,7 +27,7 @@
         android:paddingTop="4dp"
         android:paddingBottom="4dp"
         app:menu="@menu/bottom_nav_menu"
-        app:itemIconTint="@color/bottom_nav_item_colors"
+        app:itemIconTint="@color/progr3ss_lime"
         app:itemTextColor="@color/bottom_nav_item_colors"
         app:itemRippleColor="@color/progr3ss_green"
         app:labelVisibilityMode="labeled"
