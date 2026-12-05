@@ -42,7 +42,7 @@ data class Profile(
     @SerializedName("description")
     val description: String,
     @SerializedName("profileImageUrl")
-    val profileImageUrl: String,
+    val profileImageUrl: String?,
     @SerializedName("profileImageBase64")
     val profileImageBase64: String,
     @SerializedName("coverImageUrl")

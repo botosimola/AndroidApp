@@ -11,6 +11,10 @@ import com.example.my_application.R
 import com.example.my_application.databinding.FragmentLoginBinding
 import com.example.my_application.databinding.FragmentProfileBinding
 import androidx.appcompat.app.AlertDialog
+import com.example.my_application.utils.ProfileImages
+import android.widget.Toast
+import androidx.recyclerview.widget.LinearLayoutManager
+
 class ProfileFragment : Fragment() {
 
     private var _binding: FragmentProfileBinding? = null
@@ -20,6 +24,7 @@ class ProfileFragment : Fragment() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
     }
+    private val habitAdapter = ProfileHabitAdapter()
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -31,6 +36,8 @@ class ProfileFragment : Fragment() {
     }
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        binding.rvHabits.layoutManager = LinearLayoutManager(requireContext())
+        binding.rvHabits.adapter = habitAdapter
         viewModel.getProfile()
         setupObservers()
         binding.btnAddHabit.setOnClickListener {
@@ -53,6 +60,7 @@ class ProfileFragment : Fragment() {
             profile.onSuccess { profile ->
                 binding.tvProfileName.text = profile.username
                 binding.tvProfileEmail.text = profile.email
+                ProfileImages.load(binding.ivProfileImage, profile.profileImageUrl, profile.profileImageBase64)
             }.onFailure { error ->
                 // Handle error
             }
@@ -61,6 +69,18 @@ class ProfileFragment : Fragment() {
             if (done) {
                 findNavController().navigate(R.id.action_profileFragment_to_loginFragment)
             }
+        }
+        viewModel.habits.observe(viewLifecycleOwner) { result ->
+            result.onSuccess { list ->
+                habitAdapter.submitHabits(list)
+                binding.tvNoHabits.visibility =
+                    if (list.isEmpty()) View.VISIBLE else View.GONE
+            }.onFailure { error ->
+                Toast.makeText(requireContext(), error.message, Toast.LENGTH_SHORT).show()
+            }
+        }
+        viewModel.habitProgress.observe(viewLifecycleOwner) { map ->
+            habitAdapter.submitProgress(map)
         }
 
     }

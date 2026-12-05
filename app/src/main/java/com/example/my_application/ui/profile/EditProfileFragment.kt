@@ -9,6 +9,8 @@ import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
 import com.example.my_application.databinding.FragmentEditProfileBinding
+import androidx.activity.result.contract.ActivityResultContracts
+import com.example.my_application.utils.ProfileImages
 
 class EditProfileFragment : Fragment() {
 
@@ -16,6 +18,10 @@ class EditProfileFragment : Fragment() {
     private val binding get() = _binding!!
 
     private val viewModel: EditProfileViewModel by viewModels()
+    private val pickImage =
+        registerForActivityResult(ActivityResultContracts.GetContent()) { uri ->
+            if (uri != null) viewModel.uploadImage(uri)
+        }
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -41,6 +47,9 @@ class EditProfileFragment : Fragment() {
             }
             viewModel.saveUsername(username)
         }
+        binding.btnChangePhoto.setOnClickListener {
+            pickImage.launch("image/*")
+        }
 
         binding.btnCancelProfile.setOnClickListener {
             findNavController().popBackStack()
@@ -52,6 +61,7 @@ class EditProfileFragment : Fragment() {
             result.onSuccess { profile ->
                 binding.etUsername.setText(profile.username)
                 binding.tvEditEmail.text = profile.email
+                ProfileImages.load(binding.ivEditProfileImage, profile.profileImageUrl)
             }.onFailure { error ->
                 Toast.makeText(requireContext(), error.message, Toast.LENGTH_SHORT).show()
             }
@@ -61,6 +71,14 @@ class EditProfileFragment : Fragment() {
             result.onSuccess {
                 Toast.makeText(requireContext(), "Profile updated", Toast.LENGTH_SHORT).show()
                 findNavController().popBackStack()
+            }.onFailure { error ->
+                Toast.makeText(requireContext(), error.message, Toast.LENGTH_SHORT).show()
+            }
+        }
+        viewModel.uploadResult.observe(viewLifecycleOwner) { result ->
+            result.onSuccess { profile ->
+                Toast.makeText(requireContext(), "Photo updated", Toast.LENGTH_SHORT).show()
+                ProfileImages.load(binding.ivEditProfileImage, profile.profileImageUrl)
             }.onFailure { error ->
                 Toast.makeText(requireContext(), error.message, Toast.LENGTH_SHORT).show()
             }

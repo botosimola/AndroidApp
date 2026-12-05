@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@drawable/splash_background">
@@ -32,8 +33,17 @@
                 android:background="?attr/selectableItemBackgroundBorderless"
                 android:contentDescription="Log out"
                 android:src="@drawable/ic_logout"
-                android:tint="@color/progr3ss_light_green" />
+                app:tint="@color/progr3ss_light_green" />
         </FrameLayout>
+
+    <ImageView
+        android:id="@+id/ivProfileImage"
+        android:layout_width="96dp"
+        android:layout_height="96dp"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="24dp"
+        android:contentDescription="Profile photo"
+        android:scaleType="centerCrop" />
 
         <TextView
             android:id="@+id/tvProfileName"
@@ -67,16 +77,54 @@
             android:textAllCaps="false"
             android:textColor="@color/progr3ss_light_green"
             android:textStyle="bold" />
-        <Button
-            android:id="@+id/btnAddHabit"
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="24dp"
-            android:background="@drawable/login_button_background"
-            android:backgroundTint="@null"
-            android:text="Add habit"
-            android:textAllCaps="false"
-            android:textColor="@color/progr3ss_black"
-            android:textStyle="bold" />
+            android:background="@drawable/login_input_background"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="My habits"
+                android:textColor="@color/progr3ss_light_green"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="240dp"
+                android:layout_marginTop="8dp">
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/rvHabits"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:scrollbars="vertical" />
+
+                <TextView
+                    android:id="@+id/tvNoHabits"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:text="No habits yet"
+                    android:textColor="@color/progr3ss_green"
+                    android:visibility="gone" />
+            </FrameLayout>
+
+            <Button
+                android:id="@+id/btnAddHabit"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/login_button_background"
+                android:backgroundTint="@null"
+                android:text="Add habit"
+                android:textAllCaps="false"
+                android:textColor="@color/progr3ss_black"
+                android:textStyle="bold" />
+        </LinearLayout>
     </LinearLayout>
 </ScrollView>

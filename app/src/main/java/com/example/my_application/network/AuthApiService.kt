@@ -23,7 +23,9 @@ import retrofit2.http.DELETE
 import com.example.my_application.model.UpdateScheduleRequest
 import retrofit2.http.PATCH
 import com.example.my_application.model.UpdateProfileRequest
-
+import okhttp3.MultipartBody
+import retrofit2.http.Multipart
+import retrofit2.http.Part
 
 interface AuthApiService {
     @POST("/auth/local/signin")
@@ -65,4 +67,9 @@ interface AuthApiService {
     suspend fun logout(): Response<Unit>
     @PATCH("/profile")
     suspend fun updateProfile(@Body request: UpdateProfileRequest): Profile
+    @Multipart
+    @POST("/profile/upload-profile-image")
+    suspend fun uploadProfileImage(@Part image: MultipartBody.Part): Profile
+    @GET("/habit/user/{userId}")
+    suspend fun getHabitsByUser(@Path("userId") userId: Long): List<HabitResponse>
 }

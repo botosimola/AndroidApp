@@ -64,4 +64,5 @@ dependencies {
     //Recycler View
     implementation("androidx.recyclerview:recyclerview:1.3.2")
     coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.5")
+    implementation("com.github.bumptech.glide:glide:4.16.0")
 }
