@@ -1,4 +1,4 @@
-package com.example.my_application.ui.home
+package com.example.my_application.ui.schedule
 
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel

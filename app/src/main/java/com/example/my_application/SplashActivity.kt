@@ -7,6 +7,13 @@ import android.os.Looper
 import androidx.appcompat.app.AppCompatActivity
 import android.util.Log
 import com.example.my_application.databinding.ActivitySplashBinding
+import android.os.SystemClock
+import androidx.lifecycle.lifecycleScope
+import com.example.my_application.network.RetrofitClient
+import com.example.my_application.utils.SessionManager
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withTimeoutOrNull
 
 class SplashActivity : AppCompatActivity() {
     private val tag = "SplashActivity"
@@ -15,7 +22,25 @@ class SplashActivity : AppCompatActivity() {
     companion object {
         private const val SPLASH_TIME_OUT = 2_000L
     }
-
+    private suspend fun refreshSession() {
+        val session = SessionManager(applicationContext)
+        val refreshToken = session.fetchRefreshToken() ?: return
+        try {
+            val response = withTimeoutOrNull(4000L) {
+                RetrofitClient.getInstance(applicationContext)
+                    .refreshTokens("Bearer $refreshToken")
+            } ?: return
+            val tokens = response.body()
+            if (response.isSuccessful && tokens != null) {
+                session.saveTokens(tokens.accessToken, tokens.refreshToken)
+            } else if (response.code() == 401 || response.code() == 403) {
+                session.clearAll()
+            }
+        } catch (e: Exception) {
+            // nincs hálózat vagy a backend nem érhető el: a meglévő tokenekkel megyünk tovább
+            Log.d(tag, "refresh failed: ${e.message}")
+        }
+    }
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         supportActionBar?.hide()
@@ -31,10 +56,14 @@ class SplashActivity : AppCompatActivity() {
         binding.tagline.animate().alpha(1f).setStartDelay(400L).setDuration(500L).start()
         binding.description.animate().alpha(1f).setStartDelay(550L).setDuration(500L).start()
 
-        handler.postDelayed({
+        val startedAt = SystemClock.elapsedRealtime()
+        lifecycleScope.launch {
+            refreshSession()
+            val elapsed = SystemClock.elapsedRealtime() - startedAt
+            delay((SPLASH_TIME_OUT - elapsed).coerceAtLeast(0L))
             startActivity(Intent(this@SplashActivity, MainActivity::class.java))
             finish()
-        }, SPLASH_TIME_OUT)
+        }
     }
 
     override fun onStart() {

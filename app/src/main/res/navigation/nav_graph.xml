@@ -19,12 +19,12 @@
     </fragment>
     <fragment
         android:id="@+id/addProgressFragment"
-        android:name="com.example.my_application.ui.home.AddProgressFragment"
+        android:name="com.example.my_application.ui.schedule.AddProgressFragment"
         android:label="AddProgressFragment"
         tools:layout="@layout/fragment_add_progress" />
     <fragment
         android:id="@+id/scheduleDetailsFragment"
-        android:name="com.example.my_application.ui.home.ScheduleDetailsFragment"
+        android:name="com.example.my_application.ui.schedule.ScheduleDetailsFragment"
         android:label="Schedule Details"
         tools:layout="@layout/fragment_schedule_details">
         <action
@@ -36,17 +36,17 @@
     </fragment>
     <fragment
         android:id="@+id/editScheduleFragment"
-        android:name="com.example.my_application.ui.home.EditScheduleFragment"
+        android:name="com.example.my_application.ui.schedule.EditScheduleFragment"
         android:label="EditScheduleFragment"
         tools:layout="@layout/fragment_edit_schedule" />
     <fragment
         android:id="@+id/addHabitFragment"
-        android:name="com.example.my_application.ui.home.AddHabitFragment"
+        android:name="com.example.my_application.ui.habit.AddHabitFragment"
         android:label="AddHabitFragment"
         tools:layout="@layout/fragment_add_habit" />
     <fragment
         android:id="@+id/createScheduleFragment"
-        android:name="com.example.my_application.ui.home.CreateScheduleFragment"
+        android:name="com.example.my_application.ui.schedule.CreateScheduleFragment"
         android:label="CreateScheduleFragment">
         <action
             android:id="@+id/action_createScheduleFragment_to_addHabitFragment"

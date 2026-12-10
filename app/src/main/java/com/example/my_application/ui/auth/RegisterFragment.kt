@@ -40,10 +40,12 @@ class RegisterFragment : Fragment() {
         binding.passwordInput.doOnTextChanged { _, _, _, _ ->
             binding.passwordInput.setBackgroundResource(R.drawable.login_input_background)
             binding.confirmPasswordInput.setBackgroundResource(R.drawable.login_input_background)
+            binding.tvPasswordError.visibility = View.GONE
         }
         binding.confirmPasswordInput.doOnTextChanged { _, _, _, _ ->
             binding.passwordInput.setBackgroundResource(R.drawable.login_input_background)
             binding.confirmPasswordInput.setBackgroundResource(R.drawable.login_input_background)
+            binding.tvPasswordError.visibility = View.GONE
         }
 
         binding.btnRegister.setOnClickListener {
@@ -56,6 +58,7 @@ class RegisterFragment : Fragment() {
             binding.emailInput.setBackgroundResource(R.drawable.login_input_background)
             binding.passwordInput.setBackgroundResource(R.drawable.login_input_background)
             binding.confirmPasswordInput.setBackgroundResource(R.drawable.login_input_background)
+            binding.tvPasswordError.visibility = View.GONE
 
             var valid = true
             if (username.isEmpty()) {
@@ -73,6 +76,9 @@ class RegisterFragment : Fragment() {
             if (confirmation.isEmpty() || confirmation != password) {
                 binding.passwordInput.setBackgroundResource(R.drawable.login_input_error_background)
                 binding.confirmPasswordInput.setBackgroundResource(R.drawable.login_input_error_background)
+                binding.tvPasswordError.text =
+                    if (confirmation.isEmpty()) "Please confirm your password" else "Passwords do not match"
+                binding.tvPasswordError.visibility = View.VISIBLE
                 valid = false
             }
 
@@ -82,7 +88,7 @@ class RegisterFragment : Fragment() {
         viewModel.authResult.observe(viewLifecycleOwner) { result ->
             result.onSuccess { authResponse ->
                 SessionManager(requireContext().applicationContext)
-                    .saveAuthToken(authResponse.tokens.accessToken)
+                    .saveTokens(authResponse.tokens.accessToken, authResponse.tokens.refreshToken)
                 Toast.makeText(requireContext(), "Registration successful", Toast.LENGTH_LONG).show()
                 findNavController().navigate(R.id.action_registerFragment_to_homeFragment)
             }.onFailure { error ->

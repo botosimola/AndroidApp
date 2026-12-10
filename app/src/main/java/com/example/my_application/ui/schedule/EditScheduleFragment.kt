@@ -1,4 +1,4 @@
-package com.example.my_application.ui.home
+package com.example.my_application.ui.schedule
 
 import android.app.TimePickerDialog
 import android.graphics.drawable.GradientDrawable
@@ -17,6 +17,7 @@ import com.example.my_application.databinding.FragmentEditScheduleBinding
 import java.time.LocalDate
 import java.time.LocalTime
 import androidx.core.widget.doAfterTextChanged
+import java.time.Duration
 
 class EditScheduleFragment : Fragment() {
 
@@ -97,7 +98,7 @@ class EditScheduleFragment : Fragment() {
 
     private fun syncDurationFromTimes() {
         val end = endTime ?: return
-        val minutes = java.time.Duration.between(startTime, end).toMinutes()
+        val minutes = Duration.between(startTime, end).toMinutes()
         if (minutes > 0) {
             updatingDuration = true
             binding.etEditDuration.setText(minutes.toString())

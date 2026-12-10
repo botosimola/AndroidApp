@@ -62,7 +62,7 @@ class ProfileFragment : Fragment() {
                 binding.tvProfileEmail.text = profile.email
                 ProfileImages.load(binding.ivProfileImage, profile.profileImageUrl, profile.profileImageBase64)
             }.onFailure { error ->
-                // Handle error
+                Toast.makeText(requireContext(), error.message ?: "Failed to load profile", Toast.LENGTH_SHORT).show()
             }
         }
         viewModel.loggedOut.observe(viewLifecycleOwner) { done ->

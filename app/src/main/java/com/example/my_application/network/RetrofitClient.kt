@@ -15,7 +15,7 @@ object RetrofitClient {
     const val BASE_URL = "http://localhost:8080/"
     fun getInstance(context: Context): AuthApiService {
         val logging = HttpLoggingInterceptor().apply {
-            level = HttpLoggingInterceptor.Level.BODY
+            level = HttpLoggingInterceptor.Level.BASIC
         }
         val client = OkHttpClient.Builder()
             .addInterceptor(logging)

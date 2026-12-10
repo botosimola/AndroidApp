@@ -26,6 +26,8 @@ import com.example.my_application.model.UpdateProfileRequest
 import okhttp3.MultipartBody
 import retrofit2.http.Multipart
 import retrofit2.http.Part
+import com.example.my_application.model.Tokens
+import retrofit2.http.Header
 
 interface AuthApiService {
     @POST("/auth/local/signin")
@@ -72,4 +74,6 @@ interface AuthApiService {
     suspend fun uploadProfileImage(@Part image: MultipartBody.Part): Profile
     @GET("/habit/user/{userId}")
     suspend fun getHabitsByUser(@Path("userId") userId: Long): List<HabitResponse>
+    @POST("/auth/local/refresh")
+    suspend fun refreshTokens(@Header("Authorization") bearer: String): Response<Tokens>
 }

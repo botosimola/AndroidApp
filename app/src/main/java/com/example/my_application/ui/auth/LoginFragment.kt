@@ -67,7 +67,7 @@ class LoginFragment : Fragment() {
         viewModel.authResult.observe(viewLifecycleOwner) { result ->
             result.onSuccess { authResponse ->
                 SessionManager(requireContext().applicationContext)
-                    .saveAuthToken(authResponse.tokens.accessToken)
+                    .saveTokens(authResponse.tokens.accessToken, authResponse.tokens.refreshToken)
                 findNavController().navigate(R.id.action_loginFragment_to_homeFragment)
             }.onFailure { error ->
                 val message = error.message.orEmpty()

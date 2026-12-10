@@ -1,4 +1,4 @@
-package com.example.my_application.ui.home
+package com.example.my_application.ui.habit
 
 import android.graphics.BitmapFactory
 import android.graphics.drawable.GradientDrawable

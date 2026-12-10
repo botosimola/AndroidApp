@@ -48,7 +48,7 @@ class ProfileViewModel(application: Application) :
         viewModelScope.launch {
             // a szerver fele jelezzuk, de ha nem sikerul, attol meg kilepunk
             runCatching { authRepository.logout() }
-            sessionManager.clearAuthToken()
+            sessionManager.clearAll()
             _loggedOut.value = true
         }
     }
